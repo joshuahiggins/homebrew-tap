@@ -1,6 +1,6 @@
 cask "divit" do
-  version "1.0.0"
-  sha256 "d74ab4ed0cdd201332d0c2009ea465fb88467552b334628654aad0e5f636a837"
+  version "1.0.1"
+  sha256 "2be377f2ba25f36f5f51d8870e70ef04933170e2daa33ab2caa5ade5fe7e28bf"
 
   url "https://github.com/joshuahiggins/divit/releases/download/v#{version}/Divit-#{version}.dmg"
   name "Divit"
