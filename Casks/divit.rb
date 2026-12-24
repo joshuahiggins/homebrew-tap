@@ -1,6 +1,6 @@
 cask "divit" do
-  version "1.0.1"
-  sha256 "2be377f2ba25f36f5f51d8870e70ef04933170e2daa33ab2caa5ade5fe7e28bf"
+  version "1.0.2"
+  sha256 "5f7a52cf81c9a5a04818bcbdff7120b045bbb73ce0ac13d026ce01e3630bca2e"
 
   url "https://github.com/joshuahiggins/divit/releases/download/v#{version}/Divit-#{version}.dmg"
   name "Divit"
@@ -9,13 +9,14 @@ cask "divit" do
 
   auto_updates true
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Divit.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Divit.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "#{appdir}/Divit.app"],
+        must_succeed: false
   end
 
   zap trash: [
